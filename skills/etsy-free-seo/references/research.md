@@ -10,9 +10,9 @@ Autocomplete can lag after filling text. Observe the updated dropdown before ass
 
 ## Search-engine fallback
 
-Google is the preferred web-search source, not a single point of failure. For a visible access error, CAPTCHA, unavailable page or rate limit, make at most one appropriate ordinary UI recovery, then continue independent public research automatically through **Bing → DuckDuckGo → Yahoo**, stopping at the first engine that supplies usable organic results. Do not keep retrying Google or require the user to unblock it before doing independent research. If that fallback fails, try the next engine; once evidence is sufficient, stop. Do not evade CAPTCHA, authentication, rate limits or security warnings; use the required takeover only if recovering that particular surface is necessary.
+Google US Search and free Google Shopping are preferred, not single points of failure. For a visible access error, CAPTCHA, unavailable page or rate limit, make at most one appropriate ordinary UI recovery. If either surface is unavailable, keep using any accessible primary surface and continue independent research with the built-in web search tool and/or Bing or DuckDuckGo set to United States in the browser. Yahoo is an optional last fallback. Stop when evidence is sufficient. Do not evade CAPTCHA, authentication, rate limits or security warnings; use required takeover only if recovering that particular surface is necessary.
 
-Use the same exact product/material/use queries and US English settings where available. Verify and record actual region/language in each engine’s UI; if US targeting cannot be established, mark that limitation rather than claiming US rankings. Do not assume Google URL parameters work on another engine. Bing, Yahoo and DuckDuckGo ads, sponsored shopping cards and ambiguous placements remain excluded. Read the original merchant/Etsy page to verify the actual offer. Deduplicate the same seller/listing across engines; repeated or syndicated results are not independent competitors or demand confirmation.
+Use the same exact product/material/use queries and US English settings where available. Verify and record actual settings; if built-in search or another fallback cannot be strictly locked to the US, disclose the limit and do not claim US rankings. Do not assume Google URL parameters work on another engine. Ads, sponsored shopping cards and ambiguous placements remain excluded. Read the original merchant/Etsy page to verify the offer. Deduplicate the same seller/listing across engines; repeated or syndicated results are not independent competitors or demand confirmation.
 
 Distinguish the failed Google surface:
 
@@ -26,11 +26,15 @@ For every attempt, record engine/surface, query, date, actual settings, status (
 
 ## Organic-only eligibility
 
-Use only verified non-sponsored Google Search, Google Shopping, Bing, DuckDuckGo, Yahoo and Etsy Search results for keyword extraction, competitor analysis and price recommendations. Exclude cards/blocks labelled Sponsored, Ad, Ads, Promoted, Etsy Ads or equivalent labels in other languages. Check the enclosing block as well as the individual card; a paid block label applies to its cards. Search position alone and missing labels in a truncated extract do not prove organic status. If status cannot be established from the visible UI/context, exclude it and record the limitation.
+Use only verified non-sponsored results from primary and fallback search surfaces or eligible US retail marketplaces for keyword extraction, competitor analysis and price recommendations. Exclude cards/blocks labelled Sponsored, Ad, Ads, Promoted, Etsy Ads or equivalent labels in other languages. Check the enclosing block as well as the individual card; a paid block label applies to its cards. Search position alone and missing labels in a truncated extract do not prove organic status. If status cannot be established from the visible UI/context, exclude it and record the limitation.
 
 For each accepted search result, record query, surface, URL, date, placement status (`organic`) and visible evidence/context. Excluded paid or ambiguous results may be logged with an exclusion reason but must not supply keyword recommendations, competitor findings or price calculations. Do not open an ad-discovered merchant directly to relabel it organic. If the same listing also appears independently in an organic result, use and document that organic appearance; its ad appearance is not an automatic ban on the whole seller.
 
 The user-supplied product URL remains the authority for identifying their requested product, regardless of how they obtained it; it does not establish organic rank or count as an independently discovered competitor. Autocomplete and Trends remain eligible on their own terms, without treating them as search-result rankings.
+
+## Supplementary US retail marketplaces
+
+For relevant home, hardware, kitchen, bath, furniture or decor products, search Amazon, Wayfair, Home Depot and Lowe's via public US pages. Collect organic title phrasing, relevant filter/attribute vocabulary and finish, style or configuration modifiers. Check regular USD prices on exact comparable variants; record seller, pack quantity, bundle, finish, delivery ZIP if used, sale and shipping separately. Deduplicate syndicated offers and log blocked or irrelevant marketplaces rather than forcing a match. Retail wording, filters and price benchmarks supplement Etsy evidence; do not infer Etsy rank, tags, search volume or sales from them. Label every row with its actual surface (e.g., `Built-in Search`, `Bing US`, `Amazon`, `Wayfair`, `Home Depot`, `Lowe's`, `Etsy Search`). If built-in search discovers a product, log it as the discovery surface and the retailer as the offer-verification source.
 
 ## Evidence classes
 
@@ -44,7 +48,7 @@ The user-supplied product URL remains the authority for identifying their reques
 |Trends index|Relative Google interest in selected scope|Monthly counts, Etsy demand, conversion|
 |Merchant card price|Lead to verify|Matching bundle, delivered total|
 
-Call competitor phrases **visible keywords / observed appearance**, never confirmed visit drivers without authorized analytics showing them. Public “Explore related searches” is not the seller's entered tags. Inaccessible tags remain unknown. Keep Google and Etsy evidence separate.
+Call competitor phrases **visible keywords / observed appearance**, never confirmed visit drivers without authorized analytics showing them. Public “Explore related searches” is not the seller's entered tags. Inaccessible tags remain unknown. Keep Google, fallback search, Etsy and retail marketplace observations separate.
 
 ## Competitor selection
 
@@ -79,4 +83,4 @@ Current-user confirmation for the target shop/product is required for concrete s
 
 ## Blockers and audit trail
 
-Save dates, actual settings and relevant raw evidence. Do not claim autocomplete used if only a prefix was typed, or Trends used if no report loaded. If one source fails after a reasonable UI recovery, follow the search-engine fallback above, continue other supported work and identify the actual limit. Never replace missing free-source evidence with paid databases without explicit authorization.
+Save dates, actual settings and relevant raw evidence. Do not claim autocomplete used if only a prefix was typed, or Trends used if no report loaded. If one source fails after a reasonable UI recovery, follow the search-engine fallback above, continue other supported work and identify the actual limit. Never replace missing free-source evidence with paid SEO tools, paid keyword databases or metered research APIs in this workflow.
