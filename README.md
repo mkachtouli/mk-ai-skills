@@ -2,12 +2,13 @@
 
 A growing library of reusable skills for Codex. Each skill lives in its own folder and contains the instructions, references, scripts, and assets needed for that workflow.
 
-This repository currently includes Studio Image, Lifestyle Image, Product Finish, Hatch Pet, Carrier Invoice, and Product Spec Sheet. Future skills can cover workflows such as Etsy-to-Shopify listing migration, listing SEO checks, product content, and store operations.
+This repository currently includes Etsy Free SEO, Studio Image, Lifestyle Image, Product Finish, Hatch Pet, Carrier Invoice, and Product Spec Sheet. Future skills can cover workflows such as Etsy-to-Shopify listing migration, listing SEO checks, product content, and store operations.
 
 ## Skill catalog
 
 | Skill | Purpose | Main invocation |
 | --- | --- | --- |
+| [etsy-free-seo](skills/etsy-free-seo/) | Prepare brand-neutral Etsy titles, structured descriptions, 13 tags and market prices from free Google and Etsy research | `$etsy-free-seo <product-url-or-photo>` |
 | [studio-image](skills/studio-image/) | Apply the saved white reflective studio theme while preserving each product's design and existing finish, without watermarks | `$studio-image` |
 | [lifestyle-image](skills/lifestyle-image/) | Generate three faithful product scenes using a supplied room or three verified real web environments | `$lifestyle-image` |
 | [product-finish](skills/product-finish/) | Convert product photos to eight finishes with saved material references and source-locked geometry | `$product-finish` |
@@ -125,6 +126,16 @@ git pull
 ```
 
 Then copy the updated skill folder to `.agents/skills/` again and start a new Codex session. Save any private edits made inside an installed copy before replacing it.
+
+## Etsy Free SEO
+
+Provide a product URL or attach a product photo:
+
+```text
+$etsy-free-seo Research this product for the US market using free Google and Etsy sources.
+```
+
+The skill uses verified non-sponsored Google Search and free Shopping listings, Autocomplete, Trends, organic Etsy Search and public competitors to prepare one title, a consistent sectioned description, 13 tags and a market-based price recommendation. It defaults to US English, USD and inches, with user overrides. If Google US Search or Shopping is unavailable, it uses built-in web search and/or US-region Bing or DuckDuckGo, with Yahoo as an optional last fallback, and logs actual settings and limitations. Relevant organic US results from Amazon, Wayfair, Home Depot and Lowe's supplement Etsy keyword and regular-price evidence. Unavailable Google Trends data is disclosed, never fabricated. Brand mentions stay editable as `[BRAND_NAME]`. Warranty terms are never assumed: include only current user-confirmed terms, or explicit policy variables when a reusable warranty template is requested. Replace variables before publishing. Research distinguishes visible wording and relative interest from unavailable traffic or monthly search counts. Exact description headings, linked source evidence and reproducible price comparisons are required; unconfirmed shipping or warranty promises are omitted. Outputs are local text, JSON and research notes; it does not publish listings, generate images or use paid SEO tools by default.
 
 ## Studio Image
 

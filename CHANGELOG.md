@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-11-28 — Free search-engine fallbacks
+
+- Continue through Bing, DuckDuckGo and Yahoo when Google is blocked or unavailable, using verified organic results only.
+- Record actual engines/settings and unavailable surfaces; deduplicate results and never substitute search suggestions for Google Trends indices.
+
+## 2026-11-27 — Enforced listing structure and evidence
+
+- Require exact description sections, current-user evidence for shipping/return/warranty promises and linked source records.
+- Validate normalized price comparator rows, sample counts, medians and accompanying research report; added 12 regression checks.
+
+## 2026-11-27 — Organic-only Etsy SEO research
+
+- Exclude paid and uncertain Google/Etsy placements from keyword, competitor and price analysis, including Sponsored Shopping cards.
+- Require visible placement evidence and independently observed organic appearances for listings also advertised.
+
+## 2026-11-27 — Etsy Free SEO
+
+- Added `etsy-free-seo` for product URL/photo research using free Google and Etsy surfaces, consistent listing copy, 13 tags and normalized market pricing.
+- Kept the workflow brand-neutral with editable `[BRAND_NAME]`, current-user policy confirmation and no assumed warranty.
+- Added template-variable validation and retained US English, USD and inches defaults, with user overrides.
+
 ## 2026-11-24
 
 - Add mandatory post-generation physical-size and internal-proportions audit with landmark evidence, camera-aware scale, uncertainty and fail/unresolved gates; re-audit every correction.
