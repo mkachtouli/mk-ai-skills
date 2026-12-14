@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Search before drafting Atlasty Etsy listings
+
+- Added six search steps to the main skill and documented exact queries, free sources, market settings, organic offer checks, fallbacks, and source attempt reporting.
+- Added Atlas 7 query examples and structured evidence tables for keyword and competitor decisions.
+
 ## 2026-12-14 — Atlasty Etsy
 
 - Added `atlasty-etsy` for US Etsy listing drafts with verified specifications, free keyword research, and internal seller review scores.
