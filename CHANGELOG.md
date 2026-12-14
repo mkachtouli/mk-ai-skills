@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-14 — Atlasty Etsy
+
+- Added `atlasty-etsy` for US Etsy listing drafts with verified specifications, free keyword research, and internal seller review scores.
+- Standardized Atlasty branding in the buyer-facing description and kept `FEATURES` as the second description section.
+
 ## 2026-11-28 — Free search-engine fallbacks
 
 - Continue through Bing, DuckDuckGo and Yahoo when Google is blocked or unavailable, using verified organic results only.

@@ -2,12 +2,13 @@
 
 A growing library of reusable skills for Codex. Each skill lives in its own folder and contains the instructions, references, scripts, and assets needed for that workflow.
 
-This repository currently includes Etsy Free SEO, Studio Image, Lifestyle Image, Product Finish, Hatch Pet, Carrier Invoice, and Product Spec Sheet. Future skills can cover workflows such as Etsy-to-Shopify listing migration, listing SEO checks, product content, and store operations.
+This repository currently includes Etsy Free SEO, Atlasty Etsy, Studio Image, Lifestyle Image, Product Finish, Hatch Pet, Carrier Invoice, and Product Spec Sheet. Future skills can cover workflows such as Etsy-to-Shopify listing migration, listing SEO checks, product content, and store operations.
 
 ## Skill catalog
 
 | Skill | Purpose | Main invocation |
 | --- | --- | --- |
+| [atlasty-etsy](skills/atlasty-etsy/) | Prepare Atlasty Etsy listings for US buyers using verified specs, free keyword research, and an internal quality review | `$atlasty-etsy <listing-url>` |
 | [etsy-free-seo](skills/etsy-free-seo/) | Prepare brand-neutral Etsy titles, structured descriptions, 13 tags and market prices from free Google and Etsy research | `$etsy-free-seo <product-url-or-photo>` |
 | [studio-image](skills/studio-image/) | Apply the saved white reflective studio theme while preserving each product's design and existing finish, without watermarks | `$studio-image` |
 | [lifestyle-image](skills/lifestyle-image/) | Generate three faithful product scenes using a supplied room or three verified real web environments | `$lifestyle-image` |
