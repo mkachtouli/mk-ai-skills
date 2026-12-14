@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — Atlasty Etsy title punctuation and accessory wording
+
+- Added a readable title convention for punctuation and natural connectors, plus guidance on accessory-only bundles and Etsy title suggestions.
+
 ## 2026-12-14 — Search before drafting Atlasty Etsy listings
 
 - Added six search steps to the main skill and documented exact queries, free sources, market settings, organic offer checks, fallbacks, and source attempt reporting.
