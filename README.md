@@ -2,17 +2,22 @@
 
 A growing library of reusable skills for Codex. Each skill lives in its own folder and contains the instructions, references, scripts, and assets needed for that workflow.
 
-This repository currently includes Product Finish, Hatch Pet, Carrier Invoice, 3D Object, and Product Video. Future skills can cover workflows such as Etsy-to-Shopify listing migration, listing SEO checks, product content, and store operations.
+This repository currently includes Etsy Free SEO, Atlasty Etsy, Studio Image, Lifestyle Image, Product Finish, Hatch Pet, Carrier Invoice, Product Spec Sheet, 3D Object, and Product Video. Future skills can cover workflows such as Etsy-to-Shopify listing migration, listing SEO checks, product content, and store operations.
 
 ## Skill catalog
 
 | Skill | Purpose | Main invocation |
 | --- | --- | --- |
+| [atlasty-etsy](skills/atlasty-etsy/) | Prepare Atlasty Etsy listings for US buyers using verified specs, free keyword research, and an internal quality review | `$atlasty-etsy <listing-url>` |
+| [etsy-free-seo](skills/etsy-free-seo/) | Prepare brand-neutral Etsy titles, structured descriptions, 13 tags and market prices from free Google and Etsy research | `$etsy-free-seo <product-url-or-photo>` |
+| [studio-image](skills/studio-image/) | Apply the saved white reflective studio theme while preserving each product's design and existing finish, without watermarks | `$studio-image` |
+| [lifestyle-image](skills/lifestyle-image/) | Generate three faithful product scenes using a supplied room or three verified real web environments | `$lifestyle-image` |
 | [product-finish](skills/product-finish/) | Convert product photos to eight finishes with saved material references and source-locked geometry | `$product-finish` |
 | [hatch-pet](skills/hatch-pet/) | Create, repair, validate, and package animated Codex pets | `$hatch-pet` |
 | [carrier-invoice](skills/carrier-invoice/) | Extract tracking-level shipping and DDP costs from carrier invoices into CSV | `$carrier-invoice /DSL-INVOICE` |
 | [3d-object](skills/3d-object/) | Reconstruct or correct a real product model with confirmed scale, source-faithful finish and GLB review | `$3d-object` |
 | [product-video](skills/product-video/) | Create useful short videos from original photos or actual models, or write external video-generator prompts | `$product-video` |
+| [product-spec-sheet](skills/product-spec-sheet/) | Create a technical PDF by brand and product from URLs, SKUs, photos or drawings | `$product-spec-sheet brand=Brassty product="Bridge Faucet"` |
 
 The catalog will grow as new skills are added. A planned workflow should become a real folder only when its `SKILL.md` and required resources are ready.
 
@@ -24,6 +29,14 @@ mk-ai-skills/
 ├── CONTRIBUTING.md           Rules for adding and updating skills
 ├── CHANGELOG.md              Repository-wide changes
 └── skills/
+    ├── studio-image/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/
+    ├── lifestyle-image/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   └── references/
     ├── product-finish/
     │   ├── SKILL.md          Required skill instructions
     │   ├── agents/           Optional Codex interface metadata
@@ -128,6 +141,53 @@ git pull
 
 Then copy the updated skill folder to `.agents/skills/` again and start a new Codex session. Save any private edits made inside an installed copy before replacing it.
 
+## Etsy Free SEO
+
+Provide a product URL or attach a product photo:
+
+```text
+$etsy-free-seo Research this product for the US market using free Google and Etsy sources.
+```
+
+The skill uses verified non-sponsored Google Search and free Shopping listings, Autocomplete, Trends, organic Etsy Search and public competitors to prepare one title, a consistent sectioned description, 13 tags and a market-based price recommendation. It defaults to US English, USD and inches, with user overrides. If Google US Search or Shopping is unavailable, it uses built-in web search and/or US-region Bing or DuckDuckGo, with Yahoo as an optional last fallback, and logs actual settings and limitations. Relevant organic US results from Amazon, Wayfair, Home Depot and Lowe's supplement Etsy keyword and regular-price evidence. Unavailable Google Trends data is disclosed, never fabricated. Brand mentions stay editable as `[BRAND_NAME]`. Warranty terms are never assumed: include only current user-confirmed terms, or explicit policy variables when a reusable warranty template is requested. Replace variables before publishing. Research distinguishes visible wording and relative interest from unavailable traffic or monthly search counts. Exact description headings, linked source evidence and reproducible price comparisons are required; unconfirmed shipping or warranty promises are omitted. Outputs are local text, JSON and research notes; it does not publish listings, generate images or use paid SEO tools by default.
+
+## Studio Image
+
+Attach a real product photograph and use:
+
+```text
+$studio-image
+```
+
+Studio Image carries the bundled white studio backdrop, softbox highlights and restrained surface reflection across faucets, shower systems, wall-mounted fittings and other products. It preserves the target's existing finish, including Antique Copper, Polished Nickel and Lacquered Brass, and omits the reference's lower-left Brassty watermark. Wall-mounted and tall products retain their actual mounting and proportions; reflections adapt to physically plausible surfaces.
+
+For a batch:
+
+```text
+$studio-image Process every product photo in this folder. Preserve each existing finish.
+```
+
+Request a finish conversion explicitly if needed. The original target controls metal hue, saturation and undertone; studio edits must not add warmth or gold grading. The reference supplies photographic direction, not a gold finish for every product. The complete skill folder includes the saved reference so it remains usable across chats. Built-in image generation is required; each result is visually reviewed, but generative edits cannot guarantee pixel-identical product geometry or color. The skill saves images and does not publish listings.
+
+## Lifestyle Image
+
+Before generation, check original physical dimensions against the basin/site and match the room camera to a real product view. Reject incompatible environments; never shrink the product to make it fit. After every generation/correction, audit physical dimensions and component proportions from the returned image; unsupported dimensional claims stay unresolved.
+
+Supply one product photo, multiple photos of the same product, or a product-page URL:
+
+```text
+$lifestyle-image https://example.com/product-page
+```
+
+The skill retrieves the gallery views it needs, keeps the exact product variant and every small detail fixed, and creates **three separate candidates** for user selection. If an environment photo is supplied, all three attempts use that room. If none is supplied, the skill searches for three real photographed environments, checks their source/project photography evidence and physical/camera compatibility, and generates one integration in each. AI-generated rooms, renders, virtual staging and uncertain-provenance images are excluded. It proceeds through discovery and generation unless the user explicitly asks to choose environments first.
+
+```text
+$lifestyle-image
+These are photos of the same product. Use the attached kitchen photograph and create three separate integration candidates.
+```
+
+The environment controls lighting; product geometry, proportions, microdetails and physical finish remain authoritative. Known detail changes or implausible perspective fail review even when the image looks attractive. The three-candidate default does not authorize filler images with known defects: rejected slots are identified honestly. The skill uses the built-in image editor, preserves originals, records sources/prompts/review per candidate and does not publish listings. Generative editing cannot guarantee pixel-identical preservation.
+
 ## Product Finish
 
 Attach a brass product photograph and use one of these instructions:
@@ -217,6 +277,19 @@ $product-video Write an English prompt for an external video generator using the
 ```
 
 The skill chooses actual-model rendering, source-photo editing or a prompt handoff to match the request. It avoids invented single-image orbits and preserves source colour. The reusable encoder needs Python 3.8+ and FFmpeg with H.264 support; its integration test uses `FFMPEG_BINARY` when FFmpeg is not on PATH. Validate current platform requirements before an upload. Creating media does not itself publish or attach it to a live listing.
+
+## Product Spec Sheet
+
+Use the same skill for Brassty, Vintaless and Atlasty. Attach the product, identify it in the current conversation or supply a name, SKU or link.
+
+```text
+spec sheet براستي
+spec sheet ventales
+$product-spec-sheet brand=Atlasty product="Pierced Brass Wall Sconce" mode=sample units=mixed
+$product-spec-sheet https://example.com/products/model
+```
+
+The selected profile supplies the logo, colors, website and support destination. Paste a product URL without a brand to [discover the seller and print identity](skills/product-spec-sheet/references/link-branding.md). Shopify domains, Etsy seller links and product metadata can identify the brand. Storefront colors, typography and UI inform the print design. An explicit brand still takes priority. The default is a two-page English A4 guide in inches, with technical views, installation, care and a verified support QR. An explicit sample keeps hypothetical values separate from customer specifications. See [brand parameters and examples](skills/product-spec-sheet/references/brands.md). The skill creates local PDFs and does not publish them.
 
 ## Add another skill
 
