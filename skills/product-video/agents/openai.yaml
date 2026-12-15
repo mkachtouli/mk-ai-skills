@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Video"
+  short_description: "Product videos, dimensions and timed multilingual voice-over"
+  default_prompt: "Use $product-video to create or edit a faithful product video with optional narration timed to the shots and music."

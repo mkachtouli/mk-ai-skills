@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Product Video voice-over
+
+- Added voice and language selection, a warm Private Suite preset, native macOS voices and recorded takes.
+- Timed narration to shot windows with music ducking, overflow checks, aligned WAV and SRT delivery and video packet verification.
+
 ## 2026-12-15 — Product Spec Sheet brand and product parameters
 
 - Added Brassty, Vintaless and Atlasty profiles with logos, spelling aliases, contact links and optional ReportLab helpers.
@@ -66,6 +71,13 @@
 - Added `product-spec-sheet`: URL-led, branded two-page technical product guides.
 - Captured the approved white print layout, inches-only default, numbered parts table, configuration contents and support QR behavior.
 - Added source/geometry safeguards, a manifest validator and seven validation tests.
+
+## 2026-10-18 — Product 3D and video skills
+
+- Added `3d-object` for photo-guided product reconstruction, scoped dimension evidence, finish fidelity, editable models and actual GLB review.
+- Added `product-video` for useful photo/model listing clips and source-faithful external-generator prompts, including sequential measurement animation.
+- Added portable GLB bounds inspection and PNG-to-MP4 encoding helpers with meaningful tests; scripts keep runtimes and generated media outside the skill package.
+- Captured the Atlas case separately, preserving confirmed 17/8/7-inch dimensions and marking draft hardware sizes and the superseded 4-inch interpretation correctly.
 
 ## 2026-10-17 — Eight product finishes and revised ORB
 
