@@ -5,20 +5,65 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
+from resolve_brand import PROFILES, brand_id, from_store
+
 
 def validate(data, base, customer=False):
     errors, warnings = [], []
     def url(value):
-        p = urlparse(str(value or ''))
-        return p.scheme in ('https', 'http') and bool(p.netloc)
-    for key in ('product_url', 'support_url'):
-        if not url(data.get(key)):
-            errors.append(f'{key}: valid HTTP(S) URL required')
+        try:
+            p = urlparse(str(value or ''))
+            return p.scheme in ('https', 'http') and bool(p.hostname) and p.username is None
+        except ValueError:
+            return False
+    mode = data.get('mode')
+    customer = customer or mode == 'customer'
+    if mode is not None and mode not in ('draft', 'sample', 'customer'):
+        errors.append('Unknown edition mode')
+    if customer and (mode in ('sample', 'draft') or data.get('sample')):
+        errors.append('Remove illustrative values and verify the job before customer release')
+    source = data.get('product_url')
+    if source:
+        if not url(source):
+            errors.append('product_url: valid HTTP(S) URL required')
+    elif not str(data.get('product_source') or '').strip():
+        errors.append('Provide a product URL or an identified product document or owner source')
+    if not url(data.get('support_url')):
+        errors.append('support_url: valid HTTP(S) URL required')
+
+    key = brand_id(str(data.get('brand', '')))
+    if data.get('brand_id') and data['brand_id'] != key:
+        errors.append('Brand ID conflicts with the selected brand')
+    if customer and data.get("needs_brand_review"):
+        errors.append("Resolve the source brand and record its evidence before release")
+    if key:
+        profile = PROFILES[key]
+        for field in ('brand', 'support_url', 'website', 'logo', 'palette'):
+            if field in data and data[field] != profile[field]:
+                errors.append(f'{field} does not match the {profile["brand"]} profile')
+        if customer and not data.get('logo'):
+            errors.append('Include the selected profile logo in the manifest')
+        if not (Path(__file__).resolve().parents[1] / profile['logo']).is_file():
+            errors.append('Profile logo is missing')
+        store = from_store(source) if source and url(source) else None
+        source_brand = data.get("source_brand")
+        kit = data.get("brand_kit") or {}
+        if kit and (not isinstance(kit, dict) or kit.get("source") != profile["website"]
+                    or kit.get("logo") != profile["logo"] or kit.get("print_palette") != profile["palette"]):
+            errors.append("Brand kit conflicts with the output profile")
+        if data.get("brand_mismatch") or (store and key != store) or (source_brand and key != source_brand):
+            message = 'Different source and output brands. Record evidence of exact product equivalence'
+            if customer and not str(data.get('equivalence_source') or '').strip():
+                errors.append(message)
+            elif not customer:
+                warnings.append(message)
     for key in ('product_name', 'brand'):
-        if not str(data.get(key, '')).strip():
+        if not str(data.get(key) or '').strip():
             errors.append(f'{key}: required')
     if customer and data.get('support_url_verified') is not True:
         errors.append('Verify the support URL before using it in a customer PDF')
+    if not customer and data.get('qr_url') and data.get('support_url_verified') is not True:
+        warnings.append('Omit the QR until its support destination is verified')
     if data.get('qr_url') and data['qr_url'] != data.get('support_url'):
         errors.append('Support QR must point to support_url')
     if not isinstance(data.get('page_limit', 2), int) or isinstance(data.get('page_limit'), bool) or data.get('page_limit', 2) < 1:

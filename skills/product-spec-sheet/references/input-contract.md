@@ -44,3 +44,13 @@ The components illustration's `callouts` must match the set of `parts.ref` value
 ## Job outputs
 
 Customer PDF plus local manifest, source/provenance notes, editable composition source and page renders. Keep internal unknowns, extracted raw data and customer/order information out of the customer PDF and out of a public repository. A request to create this guide does not authorize publishing it to the store.
+
+## Brand-aware jobs
+
+Start each job with the selected helper result. Retain `brand_id`, canonical `brand`, `logo`, `palette`, `website` and `support_url` for the PDF renderer. Resolve the logo relative to the skill root. Set `product_name` only after identifying the actual product. Store a traceable `product_source` (e.g. supplied drawing filename, page and model) if there is no product URL. Record the selected `variant` and the requested `language`. For cross-store customer guides, record the evidence linking the same item in `equivalence_source`. Set `support_url_verified` only after checking the destination, then use the same URL for `qr_url`.
+
+A sample uses `mode: sample` and keeps illustrative values in a separate `sample` object, never as confirmed facts. Label the edition and assumptions on the affected pages. Draft and sample manifests may record critical unknowns. For a customer guide, rebuild the manifest from supported facts, remove all sample data and resolve critical gaps. Use `mode: customer` and the customer validator. Legacy jobs without a mode can still use the explicit `--customer` check.
+
+## URL evidence
+
+Retain the original URL, final URL, listing identity, seller link, `brand_origin`, `source_brand`, `detection` and `brand_kit` with source URLs in the local job. Store live observations separately from the selected print palette and logo. Resolve conflicts before customer release. A marketplace ID or platform theme alone cannot substantiate a brand. See [link discovery](link-branding.md).

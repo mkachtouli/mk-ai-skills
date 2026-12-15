@@ -1,0 +1,121 @@
+{
+  "brassty": {
+    "brand": "Brassty",
+    "aliases": [
+      "براستي",
+      "براسطي",
+      "Brasty"
+    ],
+    "website": "https://brassty.com",
+    "support_url": "https://brassty.com/pages/contact",
+    "logo": "assets/logos/brassty.png",
+    "palette": {
+      "ink": "#2B2119",
+      "accent": "#98601B",
+      "tint": "#FBF6EC"
+    },
+    "store_hosts": [
+      "brassty.myshopify.com"
+    ],
+    "storefront": {
+      "source": "https://brassty.com",
+      "colors": {
+        "ink": "#121212",
+        "accent": "#121212",
+        "background": "#FFFFFF",
+        "link": "#121212"
+      },
+      "ui": {
+        "heading": "Assistant, sans-serif",
+        "body": "Assistant, sans-serif",
+        "heading_weight": "400",
+        "body_weight": "400",
+        "button_radius": "0px",
+        "border_width": "1px",
+        "card_radius": "0.0rem",
+        "heading_scale": "1.0"
+      }
+    }
+  },
+  "vintaless": {
+    "brand": "Vintaless",
+    "aliases": [
+      "Ventales",
+      "Vintales",
+      "Ventaless",
+      "فينتاليس",
+      "ڤينتاليس",
+      "فينتالس",
+      "ڤينتالس"
+    ],
+    "website": "https://vintaless.com",
+    "support_url": "https://vintaless.com/pages/contact",
+    "logo": "assets/logos/vintaless.png",
+    "palette": {
+      "ink": "#2D3D35",
+      "accent": "#AA803F",
+      "tint": "#F7F4EE"
+    },
+    "store_hosts": [
+      "2pa00n-yh.myshopify.com"
+    ],
+    "storefront": {
+      "source": "https://vintaless.com",
+      "colors": {
+        "ink": "#1E1F21",
+        "accent": "#1E1F21",
+        "background": "#F7F4EE",
+        "link": "#1E1F21"
+      },
+      "ui": {
+        "heading": "Trirong, serif",
+        "body": "Quattrocento Sans, sans-serif",
+        "heading_weight": "300",
+        "body_weight": "400",
+        "button_radius": "4px",
+        "border_width": "1px",
+        "card_radius": "0.0rem",
+        "heading_scale": "1.0"
+      }
+    }
+  },
+  "atlasty": {
+    "brand": "Atlasty",
+    "aliases": [
+      "أطلستي",
+      "اطلستي",
+      "أطلاستي",
+      "اطلاستي",
+      "أطلسطي",
+      "Atlastie",
+      "Atlassy"
+    ],
+    "website": "https://www.atlasty.com",
+    "support_url": "https://www.atlasty.com/pages/contact",
+    "logo": "assets/logos/atlasty.png",
+    "palette": {
+      "ink": "#242421",
+      "accent": "#866127",
+      "tint": "#FAF7EF"
+    },
+    "store_hosts": [
+      "atalsty.myshopify.com"
+    ],
+    "storefront": {
+      "source": "https://www.atlasty.com",
+      "colors": {
+        "ink": "#222222",
+        "accent": "#DBBE73",
+        "background": "#FFFFFF"
+      },
+      "ui": {
+        "heading": "Poppins, sans-serif",
+        "body": "Poppins, sans-serif",
+        "heading_weight": "600",
+        "body_weight": "400",
+        "button_radius": "0.0rem",
+        "heading_scale": "1.0"
+      }
+    }
+  }
+}

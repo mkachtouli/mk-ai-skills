@@ -1,12 +1,11 @@
 import copy
-import importlib.util
+import sys
 from pathlib import Path
 import tempfile
 import unittest
 
-spec = importlib.util.spec_from_file_location('validator', Path(__file__).parents[1] / 'scripts/validate_manifest.py')
-v = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(v)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import validate_manifest as v
 
 class ManifestTests(unittest.TestCase):
     def setUp(self):
