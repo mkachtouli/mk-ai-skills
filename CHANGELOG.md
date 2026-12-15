@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Product Spec Sheet brand and product parameters
+
+- Added Brassty, Vintaless and Atlasty profiles with logos, spelling aliases, contact links and optional ReportLab helpers.
+- Added document and SKU inputs, sample editions and cross-brand validation.
+
 ## 2026-12-14 — Atlasty Etsy title punctuation and accessory wording
 
 - Added a readable title convention for punctuation and natural connectors, plus guidance on accessory-only bundles and Etsy title suggestions.

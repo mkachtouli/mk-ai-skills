@@ -16,7 +16,7 @@ This repository currently includes Etsy Free SEO, Atlasty Etsy, Studio Image, Li
 | [hatch-pet](skills/hatch-pet/) | Create, repair, validate, and package animated Codex pets | `$hatch-pet` |
 | [carrier-invoice](skills/carrier-invoice/) | Extract tracking-level shipping and DDP costs from carrier invoices into CSV | `$carrier-invoice /DSL-INVOICE` |
 
-| [product-spec-sheet](skills/product-spec-sheet/) | Create a branded two-page technical product guide from a product URL and source documents | `$product-spec-sheet <product-url>` |
+| [product-spec-sheet](skills/product-spec-sheet/) | Create a technical PDF by brand and product from URLs, SKUs, photos or drawings | `$product-spec-sheet brand=Brassty product="Bridge Faucet"` |
 
 The catalog will grow as new skills are added. A planned workflow should become a real folder only when its `SKILL.md` and required resources are ready.
 
@@ -241,13 +241,16 @@ The skill produces a CSV containing only `carrier`, `tracking_number`, `shipping
 
 ## Product Spec Sheet
 
-Provide a product URL:
+Use the same skill for Brassty, Vintaless and Atlasty. Attach the product, identify it in the current conversation or supply a name, SKU or link.
 
 ```text
+spec sheet براستي
+spec sheet ventales
+$product-spec-sheet brand=Atlasty product="Pierced Brass Wall Sconce" mode=sample units=mixed
 $product-spec-sheet https://example.com/products/model
 ```
 
-The skill discovers the brand, product details, linked technical documents and contact information, then creates a printable specification, components, dimensions, installation and care guide. It defaults to two white A4 pages and inches only, with numbered parts and a support QR pointing to the actual contact page. Missing critical facts require supporting information; it never invents dimensions or internal parts from a product photo. It includes an input validator and the approved layout guidance. PDF authoring, page rendering and web access must be available in the execution environment. The skill creates local deliverables and does not publish store files automatically.
+The selected profile supplies the logo, colors, website and support destination. A product URL can select the storefront automatically. The default is a two-page English A4 guide in inches, with technical views, installation, care and a verified support QR. An explicit sample keeps hypothetical values separate from customer specifications. See [brand parameters and examples](skills/product-spec-sheet/references/brands.md). The skill creates local PDFs and does not publish them.
 
 ## Add another skill
 

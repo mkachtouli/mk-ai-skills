@@ -1,0 +1,26 @@
+{
+  "brassty": {
+    "brand": "Brassty",
+    "aliases": ["براستي", "براسطي", "Brasty"],
+    "website": "https://brassty.com",
+    "support_url": "https://brassty.com/pages/contact",
+    "logo": "assets/logos/brassty.png",
+    "palette": {"ink": "#2B2119", "accent": "#98601B", "tint": "#FBF6EC"}
+  },
+  "vintaless": {
+    "brand": "Vintaless",
+    "aliases": ["Ventales", "Vintales", "Ventaless", "فينتاليس", "ڤينتاليس", "فينتالس", "ڤينتالس"],
+    "website": "https://vintaless.com",
+    "support_url": "https://vintaless.com/pages/contact",
+    "logo": "assets/logos/vintaless.png",
+    "palette": {"ink": "#2D3D35", "accent": "#AA803F", "tint": "#F7F4EE"}
+  },
+  "atlasty": {
+    "brand": "Atlasty",
+    "aliases": ["أطلستي", "اطلستي", "أطلاستي", "اطلاستي", "أطلسطي", "Atlastie", "Atlassy"],
+    "website": "https://www.atlasty.com",
+    "support_url": "https://www.atlasty.com/pages/contact",
+    "logo": "assets/logos/atlasty.png",
+    "palette": {"ink": "#242421", "accent": "#866127", "tint": "#FAF7EF"}
+  }
+}
