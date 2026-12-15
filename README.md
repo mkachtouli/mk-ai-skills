@@ -16,7 +16,7 @@ This repository currently includes Etsy Free SEO, Atlasty Etsy, Studio Image, Li
 | [hatch-pet](skills/hatch-pet/) | Create, repair, validate, and package animated Codex pets | `$hatch-pet` |
 | [carrier-invoice](skills/carrier-invoice/) | Extract tracking-level shipping and DDP costs from carrier invoices into CSV | `$carrier-invoice /DSL-INVOICE` |
 | [3d-object](skills/3d-object/) | Reconstruct or correct a real product model with confirmed scale, source-faithful finish and GLB review | `$3d-object` |
-| [product-video](skills/product-video/) | Create useful short videos from original photos or actual models, or write external video-generator prompts | `$product-video` |
+| [product-video](skills/product-video/) | Create product clips or prompts and sync multilingual voice-over to shots and music | `$product-video` |
 | [product-spec-sheet](skills/product-spec-sheet/) | Create a technical PDF by brand and product from URLs, SKUs, photos or drawings | `$product-spec-sheet brand=Brassty product="Bridge Faucet"` |
 
 The catalog will grow as new skills are added. A planned workflow should become a real folder only when its `SKILL.md` and required resources are ready.
@@ -277,6 +277,15 @@ $product-video Write an English prompt for an external video generator using the
 ```
 
 The skill chooses actual-model rendering, source-photo editing or a prompt handoff to match the request. It avoids invented single-image orbits and preserves source colour. The reusable encoder needs Python 3.8+ and FFmpeg with H.264 support; its integration test uses `FFMPEG_BINARY` when FFmpeg is not on PATH. Validate current platform requirements before an upload. Creating media does not itself publish or attach it to a live listing.
+
+### Optional voice-over
+
+Attach the approved video or identify the edit. Use a named preset, an installed voice or supplied narration in the desired language. See the [timing and mixing workflow](skills/product-video/references/voice-over.md).
+
+```text
+$product-video voice_over=on language=en-US voice=private-suite music=keep
+$product-video voice_over=on language=fr-FR voice=Thomas speed=0.95
+```
 
 ## Product Spec Sheet
 

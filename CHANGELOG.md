@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Product Video voice-over
+
+- Added voice and language selection, a warm Private Suite preset, native macOS voices and recorded takes.
+- Timed narration to shot windows with music ducking, overflow checks, aligned WAV and SRT delivery and video packet verification.
+
 ## 2026-12-15 — Product Spec Sheet brand and product parameters
 
 - Added Brassty, Vintaless and Atlasty profiles with logos, spelling aliases, contact links and optional ReportLab helpers.

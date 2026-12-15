@@ -1,11 +1,15 @@
 ---
 name: product-video
-description: Create informative short product videos from real photos or actual 3D models, or write source-faithful prompts for a video-generation service. Use for Etsy/listing clips, detail close-ups, product rotation and animated dimensions while preserving design and finish; publishing is a separate requested action.
+description: Create informative short product videos from real photos or actual 3D models, or write source-faithful prompts for a video-generation service. Use for voice-over and narration synced to shots and music in a chosen language or voice, Etsy/listing clips, detail close-ups, product rotation and animated dimensions while preserving design and finish; publishing is a separate requested action.
 ---
 
 # Product Video
 
 Make each shot help a customer inspect the real product or understand a confirmed specification. For this user's premium hardware, exact product details and natural finish colour take priority over cinematic invention. Preserve the requested product, brand, audience and deliverable: a prompt request needs a prompt, not an unsolicited generated video.
+
+## Voice-over
+
+For voice-over, dubbing or تعليق صوتي, use [the voice-over workflow](references/voice-over.md). Accept `voice_over=on`, `language`, `voice`, `tone`, `speed` and `music` or equivalent natural language. For an approved edit, go straight to timed audio post-production. Keep picture and titles locked. Explicit narration takes precedence over the silent listing preset. Silence or `voice_over=off` takes precedence over a saved voice.
 
 ## Choose a source-faithful mode
 
