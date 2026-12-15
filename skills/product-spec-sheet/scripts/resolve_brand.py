@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 import unicodedata
-from urllib.parse import urlsplit
+from storefront import check_shop_link, etsy, host, inspect_page, shop_name
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = json.loads((ROOT / "assets/brands.json").read_text(encoding="utf-8"))
@@ -23,35 +23,92 @@ def brand_id(value):
 
 
 def from_store(url):
-    parsed = urlsplit(url)
-    if parsed.scheme not in ("https", "http") or not parsed.hostname:
+    domain = host(url)
+    if not domain:
         return None
-    host = parsed.hostname.removeprefix("www.")
+    if etsy(url):
+        shop = normalize(shop_name(url))
+        return shop if shop in PROFILES else None
     return next((key for key, p in PROFILES.items()
-                 if urlsplit(p["website"]).hostname.removeprefix("www.") == host), None)
+                 if domain == host(p["website"]) or domain in p.get("store_hosts", [])), None)
 
 
-def resolve(brand="", product="", *, source_url="", variant="", mode="draft", units="in", language="en"):
+def detect(url, page="", seller_url="", marketplace=False, css="", seller_name=""):
+    """Keep the identity evidence apart from the artwork used for printing."""
+    platform = marketplace or etsy(url) or bool(seller_url and host(url) != host(seller_url))
+    observed = inspect_page(url, page, css, platform) if page else {}
+    signals = observed.pop("signals", [])
+    if shop_name(url):
+        signals.append(("shop", shop_name(url)))
+    if seller_name:
+        if not seller_url or normalize(seller_name) in {"etsy", "shopify", "ebay", "amazon"}:
+            raise ValueError("Use a verified seller name together with its shop link.")
+        signals.append(("seller", seller_name.strip()))
+    if seller_url:
+        check_shop_link(url, seller_url)
+        seller = shop_name(seller_url) or from_store(seller_url)
+        if seller:
+            signals.append(("seller", seller))
+    direct = from_store(url)
+    if direct:
+        signals.append(("store", direct))
+    def keys(roles):
+        return {normalize(v) for role, v in signals if role in roles}
+    strong = keys(("store", "shop", "product", "seller"))
+    secondary = keys(("organization", "site")) if not platform else set()
+    candidates = strong or secondary
+    # A marketplace shop link in recommendations alone never identifies the seller.
+    selected = next(iter(candidates)) if len(candidates) == 1 else None
+    if (platform and not any(role in ("seller", "shop") for role, _ in signals)
+            and not direct):
+        selected = None
+    if platform or len(candidates) > 1 or (strong and secondary and strong != secondary):
+        observed = {}
+    return dict(source_brand=selected, signals=signals, seller_url=seller_url or None,
+                marketplace=platform, conflict=len(candidates)>1, observed=observed)
+
+
+def resolve(brand="", product="", *, source_url="", variant="", mode="draft", units="in", language="en",
+            page="", seller_url="", marketplace=False, css="", seller_name=""):
     product = product.strip()
     if product.lower().startswith(("https://", "http://")):
         if source_url and source_url != product:
             raise ValueError("Supply one product URL per job.")
         source_url, product = product, ""
-    if source_url:
-        u = urlsplit(source_url)
-        if u.scheme not in ("https", "http") or not u.hostname or u.username is not None:
-            raise ValueError("Expected an HTTP(S) product URL without credentials.")
-    store = from_store(source_url)
+    if source_url and not host(source_url):
+        raise ValueError("Expected an HTTP(S) product URL without credentials.")
+    if not source_url and (page or seller_url or marketplace or css):
+        raise ValueError("Brand evidence needs the original product URL.")
+    evidence = detect(source_url, page, seller_url, marketplace, css, seller_name)
+    store = evidence["source_brand"]
     key = brand_id(brand) if brand else store
-    if not key:
-        raise ValueError("No matching profile. Verify the brand before selecting its artwork.")
+    if brand and not key:
+        raise ValueError("Unlisted explicit brand. Verify its own artwork independently.")
+    if not key and not evidence["signals"] and not page:
+        raise ValueError("No verified identity. Inspect the listing seller or official store.")
+    job = dict(product_query=product, product_url=source_url or None, variant=variant,
+               mode=mode, units=units, language=language, source_brand=store,
+               detection=evidence, brand_origin="explicit" if brand else "link",
+               brand_mismatch=bool(evidence["conflict"] or (store and store != key)),
+               support_url_verified=False, qr_url=None)
+    if key not in PROFILES:
+        job.update(brand_id=None, needs_brand_review=True,
+                   brand=next((v for _,v in evidence["signals"] if normalize(v)==key), None))
+        return job
     profile = PROFILES[key]
     if not (ROOT / profile["logo"]).is_file():
         raise ValueError(f"Missing logo for {profile['brand']}")
-    return dict({k:v for k,v in profile.items() if k != "aliases"}, brand_id=key, product_query=product, product_url=source_url or None,
-                variant=variant, mode=mode, units=units, language=language,
-                source_brand=store, brand_mismatch=bool(store and store != key),
-                support_url_verified=False, qr_url=None)
+    # Never transfer a marketplace or reseller theme to a manufacturer.
+    kit = {**profile["storefront"], "logo": profile["logo"], "print_palette": profile["palette"]}
+    if store == key and host(source_url) == host(profile["website"]):
+        if evidence["observed"]:
+            kit["observed_on"] = source_url
+        for field in ("colors", "ui"):
+            kit[field] = {**kit[field], **evidence["observed"].get(field, {})}
+    job.update({k:v for k,v in profile.items() if k not in ("aliases", "store_hosts", "storefront")})
+    job.update(brand_id=key, brand_kit=kit, needs_brand_review=bool(
+        evidence["conflict"] or (source_url and not store)))
+    return job
 
 
 def main():
@@ -60,6 +117,12 @@ def main():
     parser.add_argument("--brand", default="")
     parser.add_argument("--product", default="", help="Name, SKU or URL")
     parser.add_argument("--source-url", default="")
+    parser.add_argument("--page", type=Path, help="Local product HTML captured by the agent")
+    parser.add_argument("--css", type=Path, help="Optional first-party theme CSS")
+    parser.add_argument("--offline", action="store_true", help="Skip live Etsy lookup")
+    parser.add_argument("--seller-name", default="", help="Verified seller from the linked shop")
+    parser.add_argument("--seller-url", default="", help="Listing seller link verified by the agent")
+    parser.add_argument("--marketplace", action="store_true", help="Ignore platform identity and design")
     parser.add_argument("--variant", default="")
     parser.add_argument("--mode", choices=["draft", "sample", "customer"], default="draft")
     parser.add_argument("--units", choices=["in", "mm", "cm", "mixed"], default="in")
@@ -88,8 +151,18 @@ def main():
             parser.error("Ambiguous request. Specify one --brand and one --product.")
         opts["product"] = " ".join(words)
     try:
+        for name in ("page", "css"):
+            path = opts.pop(name)
+            if path:
+                opts[name] = path.read_text(encoding="utf-8", errors="replace")
+        offline = opts.pop("offline")
+        url = opts["source_url"] or opts["product"]
+        if (not offline and not opts.get("page") and not opts.get("seller_url")
+                and etsy(url) and not shop_name(url)):
+            from storefront import public_listing
+            opts["page"] = public_listing(url)
         print(json.dumps(resolve(**opts), ensure_ascii=False, indent=2))
-    except ValueError as err:
+    except (ValueError, OSError) as err:
         parser.error(str(err))
 
 

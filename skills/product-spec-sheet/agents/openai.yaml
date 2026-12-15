@@ -1,4 +1,4 @@
 interface:
   display_name: "Product Spec Sheet"
   short_description: "Create branded PDF guides by brand, SKU, photo or URL"
-  default_prompt: "Use $product-spec-sheet to create a branded PDF for the selected product using the brand and product references I provide."
+  default_prompt: "Use $product-spec-sheet to identify the brand from my product link and create a PDF using its logo, colors and typography."

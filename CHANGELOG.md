@@ -3,6 +3,7 @@
 ## 2026-12-15 — Product Spec Sheet brand and product parameters
 
 - Added Brassty, Vintaless and Atlasty profiles with logos, spelling aliases, contact links and optional ReportLab helpers.
+- Added link-only discovery for Shopify, Etsy and other storefronts with source evidence, typography and color extraction.
 - Added document and SKU inputs, sample editions and cross-brand validation.
 
 ## 2026-12-14 — Atlasty Etsy title punctuation and accessory wording

@@ -34,6 +34,8 @@ def validate(data, base, customer=False):
     key = brand_id(str(data.get('brand', '')))
     if data.get('brand_id') and data['brand_id'] != key:
         errors.append('Brand ID conflicts with the selected brand')
+    if customer and data.get("needs_brand_review"):
+        errors.append("Resolve the source brand and record its evidence before release")
     if key:
         profile = PROFILES[key]
         for field in ('brand', 'support_url', 'website', 'logo', 'palette'):
@@ -44,7 +46,12 @@ def validate(data, base, customer=False):
         if not (Path(__file__).resolve().parents[1] / profile['logo']).is_file():
             errors.append('Profile logo is missing')
         store = from_store(source) if source and url(source) else None
-        if store and key != store:
+        source_brand = data.get("source_brand")
+        kit = data.get("brand_kit") or {}
+        if kit and (not isinstance(kit, dict) or kit.get("source") != profile["website"]
+                    or kit.get("logo") != profile["logo"] or kit.get("print_palette") != profile["palette"]):
+            errors.append("Brand kit conflicts with the output profile")
+        if data.get("brand_mismatch") or (store and key != store) or (source_brand and key != source_brand):
             message = 'Different source and output brands. Record evidence of exact product equivalence'
             if customer and not str(data.get('equivalence_source') or '').strip():
                 errors.append(message)

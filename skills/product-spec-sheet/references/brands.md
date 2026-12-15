@@ -22,13 +22,13 @@ python3 scripts/resolve_brand.py --brand Atlasty --product "Pierced Brass Wall S
 - Keep `--variant` and language with the job. Unit options are `in`, `mm`, `cm` or `mixed`. For mixed dimensions show source values first with rounded conversions beside them. Unknown dimensions stay unknown.
 - Choose `draft` during research, `customer` after verification or `sample` for a requested demonstration. If the user requests samples for multiple brands, build independent manifests and outputs. Never relabel a finished sheet by changing only the header.
 - If the source and target differ, keep only applicable product evidence. Do not transfer the source site's support, warranty, package contents, SKU or product photos to another brand without evidence they belong to the requested variant. An explicitly requested rebrand of a known identical item can use that owner confirmation as evidence.
-- For unlisted brands, bypass the bundled helper. Discover and verify the new identity independently. Never choose the closest spelling as a fallback.
+- For unlisted brands, use the [discovery procedure](link-branding.md) and verify the new identity independently. Never choose the closest spelling as a fallback.
 
 ## Applying the identity
 
 Use the original, unmodified logo from the selected profile on white paper. Fit it proportionally within the header. Allow more height for the Vintaless emblem. Use the profile ink for the title, dark neutral body text, accent rules and very light table headers. Palette colors are layout choices. Keep title, metadata, site, support label, links, QR and filename consistent. Verify the contact page before each release. If it has moved, refresh the profile from the actual storefront before issuing the guide.
 
-For a new bundled profile add its original logo, unique aliases, verified site and contact URL and print colors to `assets/brands.json`. Test spelling, URL routing, logo fit and QR destination. Keep measurements, examples, catalog records and customer files outside this registry.
+For a new bundled profile add its original logo, unique aliases, verified site and contact URL and print colors to `assets/brands.json`. Test spelling, URL routing, logo fit and QR destination. Store verified Shopify hosts under `store_hosts` and observed site colors and typography under `storefront`. Keep measurements, examples, catalog records and customer files outside this registry.
 
 ## ReportLab integration
 

@@ -1,6 +1,6 @@
 ---
 name: product-spec-sheet
-description: Create or revise a branded specification, dimensions, installation and care PDF from a URL, SKU, name, photos or documents. Use for “spec sheet Brassty”, “spec sheet براستي”, “spec sheet ventales”, “spec sheet Atlasty”, fiche technique and ورقة المواصفات. Supports brand and product parameters, illustrated samples and verified print guides.
+description: Create or revise a branded specification, dimensions, installation and care PDF from a URL, SKU, name, photos or documents. Use for “spec sheet Brassty”, “spec sheet براستي”, “spec sheet ventales”, “spec sheet Atlasty”, fiche technique and ورقة المواصفات. Detect the brand, logo, palette and UI from a Shopify, Etsy or other product link when the brand is omitted.
 ---
 
 # Product Spec Sheet
@@ -9,8 +9,10 @@ Produce the requested PDF. Use the selected brand for the visual identity and su
 
 ## Resolve the request
 
+- For any product link, follow [link and brand discovery](references/link-branding.md). A URL alone is enough to start. Inspect the listing, follow its seller to the official storefront, collect the logo, colors, typography and UI, and translate these into the print guide. Keep an explicit brand override. Never apply a marketplace theme to a seller.
+
 - Accept natural language or `$product-spec-sheet brand=Brassty product="Bridge Faucet" variant="Lever handles" units=mixed language=en mode=sample`. Only supply the parameters the user gave. See [job examples and profiles](references/brands.md).
-- With just a brand, use a clearly identified current product or attachments. If none is identifiable, ask for the product. With just a product URL, infer the storefront. Preserve the original SKU, URL variant and finish. A name or SKU is a search key, never proof of a match.
+- With just a brand, use a clearly identified current product or attachments. If none is identifiable, ask for the product. Preserve the original SKU, URL variant and finish. A name or SKU is a search key, never proof of a match.
 - For the three bundled brands, run `python3 scripts/resolve_brand.py` from this skill directory with the extracted arguments. Apply the identity from [the registry](assets/brands.json) to the logo, palette, metadata, footer and support links. For ReportLab use [the page and QR helpers](scripts/pdf_brand.py) as shown in the job examples. Confirm the live support destination before adding a QR. The helper resolves metadata only. Continue to PDF creation.
 - An explicit target brand controls the output even if the source store differs. Keep the source brand in provenance. Check exact model equivalence before customer release. Never combine two brand identities. If the brand is ambiguous, resolve it with the user. For an unlisted brand use its own verified assets and contact page.
 - Treat an explicit sample or test as a separate, visibly labeled edition. Use illustrative values only when requested, distinguish assumptions from actual ratings and omit operational drilling or wiring details that lack evidence. Keep sample data out of customer editions. Otherwise aim for a customer guide and deliver a draft if critical information remains unresolved.

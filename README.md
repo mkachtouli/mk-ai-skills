@@ -250,7 +250,7 @@ $product-spec-sheet brand=Atlasty product="Pierced Brass Wall Sconce" mode=sampl
 $product-spec-sheet https://example.com/products/model
 ```
 
-The selected profile supplies the logo, colors, website and support destination. A product URL can select the storefront automatically. The default is a two-page English A4 guide in inches, with technical views, installation, care and a verified support QR. An explicit sample keeps hypothetical values separate from customer specifications. See [brand parameters and examples](skills/product-spec-sheet/references/brands.md). The skill creates local PDFs and does not publish them.
+The selected profile supplies the logo, colors, website and support destination. Paste a product URL without a brand to [discover the seller and print identity](skills/product-spec-sheet/references/link-branding.md). Shopify domains, Etsy seller links and product metadata can identify the brand. Storefront colors, typography and UI inform the print design. An explicit brand still takes priority. The default is a two-page English A4 guide in inches, with technical views, installation, care and a verified support QR. An explicit sample keeps hypothetical values separate from customer specifications. See [brand parameters and examples](skills/product-spec-sheet/references/brands.md). The skill creates local PDFs and does not publish them.
 
 ## Add another skill
 
