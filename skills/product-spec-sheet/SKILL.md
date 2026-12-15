@@ -5,7 +5,7 @@ description: Create or revise a branded specification, dimensions, installation 
 
 # Product Spec Sheet
 
-Produce the requested PDF. Use the selected brand for the visual identity and support links. Use the exact product and variant for every technical claim. Default to two white A4 pages in English with inch measurements. Follow explicit language, unit and page choices.
+Produce the requested PDF. Use the selected brand for the visual identity and support links. Use the exact product and variant for every technical claim. Use one or two white A4 pages. Default to English with inch measurements. Follow the requested language and units.
 
 ## Resolve the request
 
@@ -32,20 +32,24 @@ Produce the requested PDF. Use the selected brand for the visual identity and su
 
 ## Technical illustrations
 
-Use verified manufacturer drawings, source CAD/SVG or user-approved technical images. For printed sheets, choose either a source-faithful technical line diagram or a detailed product/parts photograph with its background removed. Do not embed grey, colored or textured photographic backdrops that consume ink. Preserve transparency when placing cutouts on white paper, including the spaces inside holes and between hoses. Background removal must preserve every part, its size, position, finish and small hardware; verify the cutout against the original before reusing callouts. Reuse the exact product geometry and source part identities; a beauty photo is insufficient evidence for an exploded internal-parts drawing.
+Use 2D technical drawings or clearly illustrated 3D views on white or transparent backgrounds. Keep product photographs as reference material only. Prefer verified manufacturer diagrams, source CAD/SVG or owner-approved technical artwork. Match the exact model, finish, visible proportions and configuration. A photograph alone cannot establish hidden components or drilling details.
+
+Choose an angle that makes the product recognizable at print size. Show the functional features that identify it. For example, a rain shower head can be shown attached to an arm, with light water lines originating at the spray holes. Clearly label any contextual item excluded from the order.
+
+When depth or an installed view clarifies the product, check for accessible Blender tools or a working local executable, including `/Applications/Blender.app/Contents/MacOS/Blender` on macOS. Use Blender when available and helpful. Save the editable model in the job folder and render a clean technical illustration. Check the silhouette, connections and proportions against the original references. Use a source-faithful 2D view when Blender is unavailable or the references support only a flat view. Label illustrative views as non-scale and limit dimensions to documented values.
 
 For assembled and exploded views, prefer ONE shared vector/CAD master. Keep scale, outline, diameter, body width, leg lengths and threads identical; the exploded view translates parts along their assembly axes. Align each stem, cartridge, cap, washer and nut with its own mounting bore. Check centering against the actual design: a symmetric bridge spout mounts halfway between inlet axes. Never change dimensions to fit a generated picture.
 
 Do not duplicate an already attached aerator, retaining nut or any other part; do not redesign caps, cartridges or mounting hardware. Number accessory groups too, with quantities in the table. Show supply hoses only when supplied and supported by evidence, with the confirmed connector types. Treat an approximate visual hose length as a layout reference, not a new printed specification.
 
-When a redraw is requested, use the available image editor with locked source references and inspect it. If it changes geometry or part identities, do not repeatedly regenerate and claim exact fidelity; retain the approved source or work from an editable master. Generated illustrations are not verified CAD. If no reliable technical view exists, omit that view and disclose the gap rather than fabricate it. Move an entire part and its callout together when compacting a layout.
+For a redraw, keep the verified references fixed and inspect the result against them. If it changes geometry or part identities, do not repeatedly regenerate and claim exact fidelity; retain the approved source or work from an editable master. Generated illustrations are not verified CAD. If no reliable technical view exists, omit that view and disclose the gap rather than fabricate it. Move an entire part and its callout together when compacting a layout.
 
 ## Compose and verify
 
-- Follow [references/layout.md](references/layout.md), adapting sections to the actual product. Use searchable text, padded tables and sufficient drawing size for part numbers to remain legible in print. Two pages is the default, not permission to hide missing content in tiny type.
+- Follow [references/layout.md](references/layout.md), adapting sections to the actual product. Use searchable text, padded tables and sufficient drawing size for part numbers to remain legible in print. Keep the PDF within two pages. Trim repetition before reducing the drawing or text size.
 - Supply configuration-specific contents, installation sequence, testing, care and useful troubleshooting only when supported. Do not prescribe generic sealant on connections that do not require it.
 - Support copy requests the order number, part reference and photo/short video. Do not ask for finish/configuration again when the order identifies them. A support QR must encode the verified support/contact URL, not the product page; label other QR destinations by their actual purpose.
 - Footers contain `1 OF 2` / `2 OF 2` (or the actual page count). Do not add revision/date/review labels unless requested. Keep provenance, validation notes and source doubts outside the customer PDF.
 - Run `python3 scripts/validate_manifest.py manifest.json` for drafts or samples and resolve structural errors. Set `mode=customer` and run `python3 scripts/validate_manifest.py manifest.json --customer` before composing a customer edition. This checks data structure and reference consistency, not engineering accuracy.
-- Use the available PDF-authoring workflow, render EVERY page, inspect tables, captions, part references, spacing, line/text clearance, links and QR destinations. Verify extracted text, brand in PDF metadata, links, logo and page count. Decode the printed QR and match it to the chosen support URL. Save separate files per brand, product, variant and edition. Retain the reproducible source script, manifest and source record locally with the deliverable.
+- Use the available PDF-authoring workflow, render EVERY page, inspect tables, captions, part references, spacing, line/text clearance, links and QR destinations. Verify extracted text, brand in PDF metadata, links, logo and an actual count of one or two pages. Check that the main figure is recognizable without its caption. Decode the printed QR and match it to the chosen support URL. Save separate files per brand, product, variant and edition. Retain the reproducible source script, manifest and source record locally with the deliverable.
 - Deliver the PDF in chat. Do not upload, replace Shopify files or publish merely because the source was a store link; those are separate requested actions.

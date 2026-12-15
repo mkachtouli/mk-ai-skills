@@ -66,8 +66,9 @@ def validate(data, base, customer=False):
         warnings.append('Omit the QR until its support destination is verified')
     if data.get('qr_url') and data['qr_url'] != data.get('support_url'):
         errors.append('Support QR must point to support_url')
-    if not isinstance(data.get('page_limit', 2), int) or isinstance(data.get('page_limit'), bool) or data.get('page_limit', 2) < 1:
-        errors.append('page_limit must be a positive integer')
+    page_limit = data.get('page_limit', 2)
+    if type(page_limit) is not int or page_limit not in (1, 2):
+        errors.append('page_limit must be 1 or 2')
     if data.get('units', 'in') not in ('in', 'mm', 'cm', 'mixed'):
         errors.append('units must be in, mm, cm or mixed')
     refs = []

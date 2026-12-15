@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Product Spec Sheet technical illustrations
+
+- Reserved product photos for reference and added guidance for recognizable 2D drawings and 3D illustrations, including optional Blender use and a 2D fallback.
+- Added print checks for logo proportions, brand legibility and product recognition.
+- Limited PDFs to one or two pages and added regression tests for page limits and measurement units.
+
 ## 2026-12-15 — Product Video voice-over
 
 - Added voice and language selection, a warm Private Suite preset, native macOS voices and recorded takes.

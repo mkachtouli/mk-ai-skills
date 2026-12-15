@@ -6,6 +6,8 @@ Normally only the product URL. Discover the brand and product details there. Opt
 
 ## Local manifest
 
+Set `page_limit` to the integer 1 or 2. The default is 2. Check the exported PDF against that limit. Use photographs only as references and include only technical drawings or illustrated 3D views in `illustrations`.
+
 Keep this JSON beside each job's source files, not in the public skills repository:
 
 ```json

@@ -26,6 +26,21 @@ class ManifestTests(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(self.report()['errors'], [])
         self.assertFalse(self.report()['engineering_accuracy_verified'])
+    def test_allowed_page_limits(self):
+        del self.data['page_limit']
+        self.assertEqual(self.report()['errors'], [])
+        for limit in (1, 2):
+            with self.subTest(limit=limit):
+                self.data['page_limit'] = limit
+                self.assertEqual(self.report()['errors'], [])
+    def test_invalid_page_limits(self):
+        for limit in (0, -1, 3, True, False, 1.0, 1.5, '2', None):
+            with self.subTest(limit=limit):
+                self.data['page_limit'] = limit
+                self.assertIn('page_limit must be 1 or 2', self.report()['errors'])
+    def test_invalid_units(self):
+        self.data['units'] = 'yards'
+        self.assertIn('units must be in, mm, cm or mixed', self.report()['errors'])
     def test_missing_or_extra_callout(self):
         self.data['illustrations'][0]['callouts'] = ['12']
         self.assertTrue(self.report()['errors'])

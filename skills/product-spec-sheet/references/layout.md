@@ -1,12 +1,12 @@
-# Approved two-page print pattern
+# One- or two-page print layout
 
-Use this as a starting composition, not a fixed arrangement when the product differs.
+Use one page when the drawing, specifications and instructions fit comfortably. Combine the relevant sections below in reading order. Use a second page when needed for legibility. Never exceed two pages or the requested one-page limit.
 
 ## Visual system
 
 A4 portrait; white paper background; approximately 44 pt side margins; original logo in its own proportions; dark text, fine neutral table rules. Brand color can remain in the logo. Use a clear sans-serif for technical text, approximately 9 pt body, 11–13 pt section headings and a 16–18 pt main heading. Avoid decorative backgrounds that consume ink.
 
-Header: brand logo on the left; product/model and short document descriptor on the right. Footer: brand/site and page count only. Never distort an image to fill a box. Use technical line drawings or background-removed product cutouts for technical figures. Photographic backdrops and broad background shadows must not print as grey rectangles.
+Header: brand logo on the left; product/model and short document descriptor on the right. Footer: brand/site and page count only. Never distort an image to fill a box. Use source-faithful 2D diagrams or illustrated 3D views. Keep product photography out of the PDF. Check the emblem and name together at print size. When the emblem is too small, switch to an approved stacked or larger lockup and reserve enough header space to preserve its proportions.
 
 ## Page one: product and component references
 
@@ -26,4 +26,4 @@ Header: brand logo on the left; product/model and short document descriptor on t
 
 ## What to inspect at final scale
 
-Readability of small callout numbers, diagram/table correspondence, row padding, consistent section gaps, no overlap with footer, no overflow/clipping, and balanced use of both pages. Use remaining space for supported useful information rather than enlarged decorative graphics or filler.
+Check small callout numbers, diagram and table correspondence, row padding, section gaps and footer clearance. Inspect each page for clipping or overflow. Confirm that the product is recognizable without its caption and the logo is legible at print size.
