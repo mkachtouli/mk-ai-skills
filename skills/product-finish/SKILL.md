@@ -1,6 +1,6 @@
 ---
 name: product-finish
-description: Convert product photos into the eight saved finishes—Unlacquered Brass, Polished Nickel, Antique Copper, Antique Brass, Oil-Rubbed Bronze, Brushed Brass, Brushed Nickel, and Polished Copper—with source-locked geometry and per-product visual quality control. Use for finish conversion requests, individual finish shortcuts, and /ALL-FINISH.
+description: Convert product photos into the nine saved finishes—Unlacquered Brass, Polished Nickel, Antique Copper, Antique Brass, Oil-Rubbed Bronze, Brushed Brass, Brushed Nickel, Polished Copper, and Polished Rose Gold—with source-locked geometry and per-product visual quality control. Use for finish conversion requests, individual finish shortcuts, and /ALL-FINISH.
 ---
 
 # Product Finish
@@ -25,15 +25,17 @@ Match codes case-insensitively.
 | /BB-FINISH | BB | Brushed Brass: warm gold, fine directional brushed grain following the surface, satin reflections. |
 | /BN-FINISH | BN | Brushed Nickel: soft warm silver, fine directional brushing and satin reflections; not mirror PN. |
 | /PC-FINISH | PC | Polished Copper: clean warm reddish copper with smooth bright mirror reflections; no antique patina or brushing. |
-| /ALL-FINISH | UB, PN, AC, AB, ORB, BB, BN, PC | Produce eight separate images from the same original source. For an already matching UB master, include the unchanged original as UB rather than regenerating it. |
+| /PRG-FINISH | PRG | Polished Rose Gold: muted warm blush-pink gold, smooth mirror polish, rosy-beige highlights and deeper warm reflections. Match the saved faucet reference. |
+| /ALL-FINISH | UB, PN, AC, AB, ORB, BB, BN, PC, PRG | Produce nine separate images from the same original source. For an already matching UB master, include the unchanged original as UB rather than regenerating it. |
 
 Match codes case-insensitively; recognize /ALL-FINICH as a typo alias. Treat “Oil-Rubber Bronze” as Oil-Rubbed Bronze. Explicitly requested subsets or counts override /ALL defaults. Do not expand a legacy job explicitly requesting three finishes. If no finish is specified and no set is implied, ask before generating.
 
 ## Inputs and references
 
-- The October 17 chart [references/finish-palette-2026-10-17.png](references/finish-palette-2026-10-17.png) establishes the eight supported finish NAMES, not permission to replace previously calibrated appearances. Read [references/eight-finish-palette.md](references/eight-finish-palette.md). Existing PN and AC references retain priority; ORB follows the explicit October 17 darker revision. The chart guides the newly added finish families. “Coming Soon” does not prohibit testing.
+- The October 17 chart [references/finish-palette-2026-10-17.png](references/finish-palette-2026-10-17.png) establishes the eight original finish names, not permission to replace previously calibrated appearances. Read [references/eight-finish-palette.md](references/eight-finish-palette.md). Existing PN and AC references retain priority; ORB follows the explicit October 17 darker revision. The chart guides the newly added finish families. “Coming Soon” does not prohibit testing.
 - AC: read [references/ac-product-reference-notes.md](references/ac-product-reference-notes.md) and [references/ac-real-material-notes.md](references/ac-real-material-notes.md). View the three October 17 user-supplied product examples for indoor tone, sheen, patina distribution and whole-product consistency. Attach the most relevant product example plus ac-real-5713.png and/or ac-real-5712.png for fine physical abrasion and dark side surfaces. These references outrank generated spheres, rejected trials and web examples. Ignore hands, separate brass rings and outdoor color casts. Keep the prior calibrated AC identity; the new examples clarify its application across products.
 - PN: view and attach references/pn-approved-reference.png. ORB: read references/orb-current-reference.md and view/attach references/orb-dark-reference-2026-10-17.png. This explicit user-selected revision supersedes the older golden faucet; physical photos remain supporting evidence for fine texture, not the old overall color. Never change PN or AC because ORB changed.
+- PRG: read [the Polished Rose Gold material notes](references/prg-current-reference.md) and view [the user’s faucet photograph](references/prg-faucet-reference.png), the sole current material reference. Use it for /PRG-FINISH and PRG variants in /ALL-FINISH. Treat a photo supplied as a finish reference as material guidance. Apply the finish when a separate product edit target is supplied.
 - Web photographs from manufacturers can support research into real metal and sheen, but finish names vary across makers. They are supporting evidence, not a replacement for the user’s physical references. A lower-saturation tint on polished source pixels does not by itself reproduce satin roughness or patina.
 - References control hue, tonal depth, sheen, grain and patina only. The sphere's shape, environment reflections and lighting are not transferred to the product. Preserve the source lighting direction and adapt the material response to its surface.
 - Read [references/finish-reference-notes.md](references/finish-reference-notes.md) for the preserved reference hierarchy. The user explicitly rejected the October 17 saturated recolors and the blanket replacement of the historical AC standard; those experiments are not approved references.
@@ -63,12 +65,12 @@ Use this prompt structure, filling in the actual target, finish, and reference:
 
 ## Per-product quality control — required before delivery or upload
 
-Review every finish at full view and at 100% crops of the spout/curves, handles, seams and boundaries. Compare it with the original and the current sphere reference. Record concrete findings for:
+Review every finish at full view and at 100% crops of the spout/curves, handles, seams and boundaries. Compare it with the original and the current material reference for that finish. Record concrete findings for:
 
 - **Geometry and completeness:** identical silhouette, position, dimensions and component count; no missing details or brass islands left on converted exposed parts.
 - **Isolation:** no finish spill, rectangular recoloring, halos or clipped edges on the wall, countertop, basin, props or nonmetal parts. Existing product reflections on nearby surfaces must remain visually plausible; if they contradict the new material, identify and resolve that bounded reflection issue without recoloring unrelated surfaces.
 - **Material:** correct hue/depth, distinct polished versus satin/brushed response, plausible directional grain and patina scale. Reject plastic/paint appearance, coarse procedural noise, fake corrosion and flat tint overlays.
-- **Set consistency:** all parts and views belong to the same finish family under their source lighting; PN versus BN, UB versus BB/AB, and AC versus PC remain distinguishable.
+- **Set consistency:** all parts and views belong to the same finish family under their source lighting; PN versus BN, UB versus BB/AB, and AC, PC and PRG remain distinguishable.
 
 Pixel equality outside a verified mask is useful evidence, not proof that the mask or material looks correct. A contact sheet is supplemental; it cannot replace close inspection. Correct known defects from the original and re-check affected images. After two targeted repair attempts for the same unresolved defect, save the issue as `needs-review` and report it rather than claiming a pass or repeatedly regenerating. Continue independent jobs.
 

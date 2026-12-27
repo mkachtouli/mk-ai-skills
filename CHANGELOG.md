@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 — Polished Rose Gold
+
+- Added `/PRG-FINISH` using the supplied faucet photo as the current material reference.
+- Included PRG in the nine-image `/ALL-FINISH` set.
+
 ## 2026-12-15 — Product Spec Sheet technical illustrations
 
 - Reserved product photos for reference and added guidance for recognizable 2D drawings and 3D illustrations, including optional Blender use and a 2D fallback.

@@ -1,6 +1,6 @@
 # Eight-finish material palette
 
-The user supplied `finish-palette-2026-10-17.png` on October 17, 2026 as the finishes to support. It establishes the eight supported finish families. The user subsequently rejected replacing the already calibrated PN/AC/ORB appearances: PN and AC prior references retain priority, especially the real AC drain photographs. ORB was subsequently explicitly revised toward the darker October 17 test; read orb-current-reference.md. The sphere crops are provisional guidance for new finish families and never outrank those references. Crops preserve the original sphere pixels and are material references, never product targets.
+The user supplied `finish-palette-2026-10-17.png` on October 17, 2026 as the finishes to support. It establishes the eight original finish families. The user subsequently rejected replacing the already calibrated PN/AC/ORB appearances: PN and AC prior references retain priority, especially the real AC drain photographs. ORB was subsequently explicitly revised toward the darker October 17 test; read orb-current-reference.md. The sphere crops are provisional guidance for new finish families and never outrank those references. Crops preserve the original sphere pixels and are material references, never product targets.
 
 | Code | Name | Reference | Material distinction |
 | --- | --- | --- | --- |
@@ -15,4 +15,6 @@ The user supplied `finish-palette-2026-10-17.png` on October 17, 2026 as the fin
 
 Do not copy the sphere's black reflected silhouette or rectangular studio lights. Match material behavior under the target photo's illumination. The source material must change in roughness and reflection response as well as hue; simple desaturation does not create a brushed finish. Fine brushing follows the product surface and must not obscure construction details. Image-based matching is an approximation under different lighting, not a colorimetric guarantee. “Coming Soon” describes catalog availability, not finish-conversion capability.
 
-For `/ALL-FINISH`, deliver eight separately named images. If the source already matches UB, include a pixel-identical UB copy and identify it as the original. Keep any comparison sheet separate from those deliverables. Do not infer product SKUs or create Drive folders for an unidentified test product.
+Polished Rose Gold was added separately. See [the current PRG reference](prg-current-reference.md).
+
+For `/ALL-FINISH`, deliver nine separately named images including PRG. If the source already matches UB, include a pixel-identical UB copy and identify it as the original. Keep any comparison sheet separate from those deliverables. Do not infer product SKUs or create Drive folders for an unidentified test product.

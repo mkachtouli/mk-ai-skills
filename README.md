@@ -12,7 +12,7 @@ This repository currently includes Etsy Free SEO, Atlasty Etsy, Studio Image, Li
 | [etsy-free-seo](skills/etsy-free-seo/) | Prepare brand-neutral Etsy titles, structured descriptions, 13 tags and market prices from free Google and Etsy research | `$etsy-free-seo <product-url-or-photo>` |
 | [studio-image](skills/studio-image/) | Apply the saved white reflective studio theme while preserving each product's design and existing finish, without watermarks | `$studio-image` |
 | [lifestyle-image](skills/lifestyle-image/) | Generate three faithful product scenes using a supplied room or three verified real web environments | `$lifestyle-image` |
-| [product-finish](skills/product-finish/) | Convert product photos to eight finishes with saved material references and source-locked geometry | `$product-finish` |
+| [product-finish](skills/product-finish/) | Convert product photos to nine finishes with saved material references and source-locked geometry | `$product-finish` |
 | [hatch-pet](skills/hatch-pet/) | Create, repair, validate, and package animated Codex pets | `$hatch-pet` |
 | [carrier-invoice](skills/carrier-invoice/) | Extract tracking-level shipping and DDP costs from carrier invoices into CSV | `$carrier-invoice /DSL-INVOICE` |
 | [3d-object](skills/3d-object/) | Reconstruct or correct a real product model with confirmed scale, source-faithful finish and GLB review | `$3d-object` |
@@ -202,7 +202,8 @@ Attach a brass product photograph and use one of these instructions:
 | `/BB-FINISH` | Brushed Brass |
 | `/BN-FINISH` | Brushed Nickel |
 | `/PC-FINISH` | Polished Copper |
-| `/ALL-FINISH` | Eight separate finish images: UB, PN, AC, AB, ORB, BB, BN, PC |
+| `/PRG-FINISH` | Polished Rose Gold |
+| `/ALL-FINISH` | Nine separate finish images: UB, PN, AC, AB, ORB, BB, BN, PC, PRG |
 
 Example:
 
@@ -322,4 +323,4 @@ Maintained at [mkachtouli/mk-ai-skills](https://github.com/mkachtouli/mk-ai-skil
 
 ### Product Finish palette
 
-`/ALL-FINISH` produces eight separate images: Unlacquered Brass (UB), Polished Nickel (PN), Antique Copper (AC), Antique Brass (AB), Oil-Rubbed Bronze (ORB), Brushed Brass (BB), Brushed Nickel (BN), and Polished Copper (PC). Request a subset with its finish names or individual `/XX-FINISH` shortcuts. Existing UB can remain unchanged. Explicit legacy three-finish jobs keep their requested scope. ORB follows the darker October 17 reference; PN and AC retain their calibrated references.
+`/ALL-FINISH` produces nine separate images: Unlacquered Brass (UB), Polished Nickel (PN), Antique Copper (AC), Antique Brass (AB), Oil-Rubbed Bronze (ORB), Brushed Brass (BB), Brushed Nickel (BN), Polished Copper (PC), and Polished Rose Gold (PRG). Request a subset with its finish names or individual `/XX-FINISH` shortcuts. Existing UB can remain unchanged. Explicit legacy three-finish jobs keep their requested scope. ORB follows the darker October 17 reference; PN and AC retain their calibrated references.
